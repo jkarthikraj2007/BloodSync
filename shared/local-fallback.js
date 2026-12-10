@@ -7,6 +7,7 @@ import {
   isPositiveInt,
   isValidBloodGroup,
   todayISO,
+  validateSignupPayload,
 } from './validators.js';
 import { getCompatibleDonorGroups, isCompatible } from '../requests/compatibility.js';
 
@@ -110,12 +111,27 @@ export function handleLocalApi(url, options = {}) {
   const today = todayISO();
 
   if (path === '/api/auth/demo-accounts') {
-    return { accounts: state.users };
+    const demoEmails = ['staff@bloodsync.org', 'hospital@bloodsync.org', 'donor@bloodsync.org'];
+    return { accounts: state.users.filter((u) => demoEmails.includes(u.email)) };
   }
   if (path === '/api/auth/login' && method === 'POST') {
     const u = state.users.find((x) => x.email === String(body.email || '').trim().toLowerCase() && x.password === String(body.password || ''));
     if (!u) fail('Invalid email or password.');
     return { user: { id: u.id, name: u.name, email: u.email, role: u.role, organization: u.organization } };
+  }
+  if (path === '/api/auth/signup' && method === 'POST') {
+    const parsedSignup = validateSignupPayload(body);
+    if (parsedSignup.error) fail(parsedSignup.error);
+    const { name, email, password, role, organization } = parsedSignup.data;
+    if (state.users.some((x) => x.email === email)) {
+      fail('An account with this email already exists.');
+    }
+    const nextId = state.users.reduce((m, u) => Math.max(m, u.id), 0) + 1;
+    const newUser = { id: nextId, name, email, password, role, organization };
+    state.users.push(newUser);
+    addLog(state, { name, role }, 'Account Created', `${name} signed up as ${role} (${organization})`);
+    saveState(state);
+    return { user: { id: newUser.id, name, email, role, organization } };
   }
 
   if (path === '/api/dashboard/summary') {

@@ -1,4 +1,5 @@
 export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+export const USER_ROLES = ['staff', 'hospital', 'donor'];
 
 // Whole blood donors must wait 90 days between donations so red blood cell counts recover safely
 export const DONOR_COOLDOWN_DAYS = 90;
@@ -8,6 +9,46 @@ export const DEFAULT_BAG_SHELF_LIFE_DAYS = 35;
 
 export function isValidBloodGroup(group) {
   return BLOOD_GROUPS.includes(group);
+}
+
+export function isValidUserRole(role) {
+  return USER_ROLES.includes(role);
+}
+
+export function isValidEmail(email) {
+  return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
+/**
+ * Validates and normalizes a user signup payload shared between Express routes and local fallback.
+ */
+export function validateSignupPayload(body = {}) {
+  const name = String(body.name || '').trim();
+  const email = String(body.email || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  const role = String(body.role || 'donor').trim().toLowerCase();
+  const rawOrg = String(body.organization || '').trim();
+
+  if (name.length < 2) {
+    return { error: 'Full name must be at least 2 characters.' };
+  }
+  if (!isValidEmail(email)) {
+    return { error: 'Enter a valid email address.' };
+  }
+  if (password.length < 6) {
+    return { error: 'Password must be at least 6 characters.' };
+  }
+  if (!isValidUserRole(role)) {
+    return { error: 'Select a valid account role (staff, hospital, or donor).' };
+  }
+  if (role !== 'donor' && rawOrg.length < 2) {
+    return { error: role === 'hospital' ? 'Hospital name is required.' : 'Blood bank / branch name is required.' };
+  }
+
+  const organization = rawOrg || 'Registered Voluntary Donor';
+  return {
+    data: { name, email, password, role, organization },
+  };
 }
 
 export function isValidDateString(dateStr) {

@@ -24,6 +24,34 @@
     @media (max-width: 700px) {
       .login-box { grid-template-columns: 1fr; }
     }
+    .auth-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mode-tab {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: var(--slate-soft);
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .mode-tab.active {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      color: var(--red);
+    }
     .role-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -49,6 +77,16 @@
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px solid var(--border-light);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--red);
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
     }
     .demo-list {
       display: flex;
@@ -90,8 +128,16 @@
       </section>
 
       <section class="card">
-        <h1 style="margin:0 0 2px; font-size:16px;">Sign In</h1>
-        <p class="page-subtitle" style="margin-bottom:10px;">Choose a role tab or click a demo account below.</p>
+        <div class="auth-header">
+          <div>
+            <h1 id="authTitle" style="margin:0 0 2px; font-size:16px;">Sign In</h1>
+            <p id="authSubtitle" class="page-subtitle">Choose a role tab or click a demo account below.</p>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Authentication Mode">
+            <button type="button" class="mode-tab active" data-mode="login">Login</button>
+            <button type="button" class="mode-tab" data-mode="signup">Sign Up</button>
+          </div>
+        </div>
 
         <div class="role-tabs" role="tablist">
           <button type="button" class="role-tab active" data-role="staff">Staff / Admin</button>
@@ -113,9 +159,41 @@
           <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
         </form>
 
-        <div class="demo-box">
+        <form id="signupForm" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <input type="text" id="signupName" required minlength="2" placeholder="Dr. Kavya Sharma" />
+            </div>
+            <div class="form-group">
+              <label id="signupOrgLabel" for="signupOrg">Blood Bank / Branch</label>
+              <input type="text" id="signupOrg" required placeholder="BloodSync Central Bank" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" required placeholder="name@example.com" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" required minlength="6" placeholder="Min 6 characters" />
+            </div>
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <input type="password" id="signupConfirm" required minlength="6" placeholder="Re-enter password" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+
+        <div id="demoBox" class="demo-box">
           <div style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Quick Test Accounts</div>
           <div id="demoButtons" class="demo-list"></div>
+        </div>
+
+        <div id="signupSwitchHint" class="demo-box" style="display:none; font-size:11.5px; color:var(--text-muted); text-align:center;">
+          Already have an account? <button type="button" id="switchToLoginBtn" class="link-btn">Sign In</button>
         </div>
       </section>
     </div>

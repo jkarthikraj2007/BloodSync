@@ -39,6 +39,7 @@ app.use('/api/camps', campsRouter);
 const pageRedirects = {
   '/': '/auth/login.html',
   '/login': '/auth/login.html',
+  '/signup': '/auth/login.html?mode=signup',
   '/dashboard': '/dashboard/dashboard.html',
   '/inventory': '/inventory/inventory.html',
   '/requests': '/requests/requests.html',

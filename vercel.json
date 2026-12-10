@@ -3,6 +3,7 @@
   "redirects": [
     { "source": "/", "destination": "/auth/login.html", "permanent": false },
     { "source": "/login", "destination": "/auth/login.html", "permanent": false },
+    { "source": "/signup", "destination": "/auth/login.html?mode=signup", "permanent": false },
     { "source": "/dashboard", "destination": "/dashboard/dashboard.html", "permanent": false },
     { "source": "/inventory", "destination": "/inventory/inventory.html", "permanent": false },
     { "source": "/requests", "destination": "/requests/requests.html", "permanent": false },
