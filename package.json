@@ -1,0 +1,14 @@
+{
+  "name": "bloodsync",
+  "version": "1.0.0",
+  "description": "BloodSync — Blood Bank Management System (WAD SEE 2026, REVA University)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node shared/seed.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

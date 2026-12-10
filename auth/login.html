@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodSync — Login</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .login-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .login-box {
+      max-width: 740px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 700px) {
+      .login-box { grid-template-columns: 1fr; }
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .role-tab {
+      padding: 5px 4px;
+      border: 1px solid var(--border);
+      background: var(--slate-soft);
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .role-tab.active {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      color: var(--red);
+    }
+    .demo-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .demo-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      width: 100%;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div id="brandHeader" class="brand"></div>
+      <span style="font-size:12px; color:var(--text-muted);">Blood Bank Management System &bull; WAD SEE 2026</span>
+    </div>
+  </header>
+
+  <main class="login-shell">
+    <div class="login-box">
+      <section class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <div>
+          <h2 style="margin:0 0 6px; font-size:14px;">About BloodSync</h2>
+          <p class="page-subtitle" style="margin-bottom:10px;">
+            Manage blood bag stock (FIFO), hospital blood requests, donor 90-day cooldowns, and donation camps.
+          </p>
+          <div id="loginIllustration"></div>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); border-top:1px solid var(--border-light); padding-top:8px;">
+          <strong>Demo Roles:</strong> Staff/Admin (full control), Hospital (submit requests), Donor (camps &amp; pass).
+        </div>
+      </section>
+
+      <section class="card">
+        <h1 style="margin:0 0 2px; font-size:16px;">Sign In</h1>
+        <p class="page-subtitle" style="margin-bottom:10px;">Choose a role tab or click a demo account below.</p>
+
+        <div class="role-tabs" role="tablist">
+          <button type="button" class="role-tab active" data-role="staff">Staff / Admin</button>
+          <button type="button" class="role-tab" data-role="hospital">Hospital</button>
+          <button type="button" class="role-tab" data-role="donor">Donor</button>
+        </div>
+
+        <div id="loginError" class="alert alert-red" style="display:none;"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="staff@bloodsync.org" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="Password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+        </form>
+
+        <div class="demo-box">
+          <div style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Quick Test Accounts</div>
+          <div id="demoButtons" class="demo-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./login.js"></script>
+</body>
+</html>

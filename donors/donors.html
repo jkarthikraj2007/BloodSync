@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodSync — Donors</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .search-bar input { flex: 1; min-width: 180px; }
+    .search-bar select { width: auto; min-width: 140px; }
+    .pass-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container no-print">
+    <div class="page-header">
+      <div>
+        <h1>Voluntary Donor Directory</h1>
+        <p class="page-subtitle">Register donors, verify 90-day recovery cooldown eligibility, and print official donor passes.</p>
+      </div>
+    </div>
+
+    <div class="grid-split">
+      <section class="card">
+        <h2 class="card-title">Register New Donor</h2>
+        <form id="donorForm">
+          <div class="form-group">
+            <label for="donorName">Full Name</label>
+            <input type="text" id="donorName" required placeholder="e.g. Aditya Rao" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donorBlood">Blood Group</label>
+              <select id="donorBlood" required></select>
+            </div>
+            <div class="form-group">
+              <label for="donorAge">Age (18–65)</label>
+              <input type="number" id="donorAge" min="18" max="65" value="22" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donorPhone">Phone</label>
+              <input type="text" id="donorPhone" required placeholder="98XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="donorCity">City / Area</label>
+              <input type="text" id="donorCity" required placeholder="Yelahanka, Bangalore" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="donorEmail">Email</label>
+            <input type="email" id="donorEmail" required placeholder="donor@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="donorLastDate">Last Donation Date (optional)</label>
+            <input type="date" id="donorLastDate" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Register Donor</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">
+          <span>Registered Donors</span>
+          <span id="donorCountBadge" class="badge badge-slate">0 donors</span>
+        </h2>
+
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search by name, city, or phone..." />
+          <select id="filterBloodGroup">
+            <option value="ALL">All Groups</option>
+          </select>
+          <select id="filterEligibility">
+            <option value="ALL">All Eligibility</option>
+            <option value="ELIGIBLE">Eligible Now</option>
+            <option value="COOLDOWN">In 90-Day Cooldown</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Donor</th>
+                <th>Group</th>
+                <th>Last Donated</th>
+                <th>90-Day Eligibility</th>
+                <th>Pass</th>
+              </tr>
+            </thead>
+            <tbody id="donorsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="passModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+    <div class="modal-box">
+      <div class="modal-header no-print">
+        <h3 id="passTitle">Printable Donor Pass</h3>
+        <button type="button" id="closePassBtn" class="btn btn-sm">Close</button>
+      </div>
+      <div id="passContent" class="pass-card"></div>
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" id="printPassBtn" class="btn btn-primary">Print Donor Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./donors.js"></script>
+</body>
+</html>

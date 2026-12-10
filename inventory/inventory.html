@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodSync — Blood Inventory</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .group-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .group-card:hover { border-color: #cbd5e1; }
+    .group-code { font-size: 16px; font-weight: 700; color: var(--text); }
+    .group-units { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-bar select { width: auto; min-width: 150px; }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Blood Inventory (FIFO)</h1>
+        <p class="page-subtitle">8 blood group stock levels and individual cold-storage bags sorted by earliest expiry date first.</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="openAddBagBtn" class="btn btn-primary">+ Add Blood Bag</button>
+      </div>
+    </div>
+
+    <section id="groupCardsGrid" class="grid-4" style="margin-bottom:22px;"></section>
+
+    <section class="card">
+      <div class="card-title" style="flex-wrap:wrap;">
+        <span>Individual Blood Bags (Sorted by Expiry — FIFO)</span>
+        <div class="filter-bar">
+          <select id="filterGroup" aria-label="Filter by blood group">
+            <option value="ALL">All Blood Groups</option>
+          </select>
+          <select id="filterStatus" aria-label="Filter by bag status">
+            <option value="ALL">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Expiring Soon">Expiring Soon (&le; 7d)</option>
+            <option value="Expired">Expired</option>
+            <option value="Issued">Issued</option>
+            <option value="Discarded">Discarded</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bag Code</th>
+              <th>Group</th>
+              <th>Volume</th>
+              <th>Collected</th>
+              <th>Expiry Date</th>
+              <th>Status</th>
+              <th>Source</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bagsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="addBagModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addBagTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="addBagTitle">Add New Blood Bag</h3>
+        <button type="button" id="closeAddBagBtn" class="btn btn-sm">Close</button>
+      </div>
+      <form id="addBagForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bagGroup">Blood Group</label>
+            <select id="bagGroup" required></select>
+          </div>
+          <div class="form-group">
+            <label for="bagVolume">Volume (ml)</label>
+            <input type="number" id="bagVolume" value="450" min="250" max="500" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bagCollected">Collection Date</label>
+            <input type="date" id="bagCollected" required />
+          </div>
+          <div class="form-group">
+            <label for="bagExpiry">Expiry Date (default +35 days)</label>
+            <input type="date" id="bagExpiry" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bagCode">Bag Code (optional — auto-generated if blank)</label>
+          <input type="text" id="bagCode" placeholder="e.g. BAG-1055" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+          <button type="button" id="cancelBagBtn" class="btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Inventory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./inventory.js"></script>
+</body>
+</html>

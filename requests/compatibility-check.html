@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodSync — Compatibility Check</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .group-selector {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .group-pill-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+      background: var(--slate-soft);
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .group-pill-btn.active {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Blood Compatibility Lookup</h1>
+        <p class="page-subtitle">Match a patient's blood group with exact or compatible donor units available in live inventory.</p>
+      </div>
+      <a href="./requests.html" class="btn btn-primary">Go to Hospital Requests</a>
+    </div>
+
+    <div class="grid-split">
+      <section class="card">
+        <h2 class="card-title">Select Patient Blood Group</h2>
+        <p class="page-subtitle" style="margin-bottom:12px;">
+          Choose the recipient's blood group to inspect safe Red Blood Cell (RBC) donor options and live stock availability.
+        </p>
+        <div id="patientGroupButtons" class="group-selector"></div>
+
+        <div class="alert alert-amber" style="margin-top:16px; margin-bottom:0;">
+          <strong>Emergency Protocol:</strong> When exact blood group stock is exhausted, <strong>O-</strong> acts as the universal RBC donor for any patient group.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">
+          <span>Compatible Donor Groups for <strong id="selectedPatientLabel" style="color:var(--red);">A+</strong></span>
+          <span id="totalCompatibleStock" class="badge badge-green">0 units ready</span>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Donor Group</th>
+                <th>Live Stock</th>
+                <th>Clinical Compatibility Note</th>
+              </tr>
+            </thead>
+            <tbody id="compatibilityTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./compatibility-check.js"></script>
+</body>
+</html>

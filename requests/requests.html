@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodSync — Hospital Requests</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .req-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .req-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .req-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .req-actions select { width: auto; min-width: 210px; }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Hospital Blood Requests</h1>
+        <p class="page-subtitle">Submit hospital requisitions and dispatch compatible units using FIFO expiry order.</p>
+      </div>
+      <a href="./compatibility-check.html" class="btn">Open Compatibility Tool</a>
+    </div>
+
+    <div class="grid-split">
+      <section class="card">
+        <h2 class="card-title">New Blood Request</h2>
+        <form id="newRequestForm">
+          <div class="form-group">
+            <label for="hospitalName">Hospital Name</label>
+            <input type="text" id="hospitalName" required placeholder="e.g. Columbia Asia Hospital, Hebbal" />
+          </div>
+          <div class="form-group">
+            <label for="patientName">Patient Name</label>
+            <input type="text" id="patientName" required placeholder="e.g. Ramesh Shetty" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientBloodGroup">Patient Blood Group</label>
+              <select id="patientBloodGroup" required></select>
+            </div>
+            <div class="form-group">
+              <label for="unitsRequested">Units Required</label>
+              <input type="number" id="unitsRequested" value="1" min="1" max="10" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="urgency">Urgency Level</label>
+            <select id="urgency">
+              <option value="Normal">Normal</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Emergency">Emergency (Allow O- fallback)</option>
+            </select>
+          </div>
+          <button type="submit" id="submitReqBtn" class="btn btn-primary" style="width:100%;">Submit Blood Request</button>
+        </form>
+      </section>
+
+      <section>
+        <div class="card" style="margin-bottom:18px;">
+          <h2 class="card-title">
+            <span>Active Pending Queue</span>
+            <span id="pendingBadge" class="badge badge-amber">0 Pending</span>
+          </h2>
+          <div id="pendingQueue"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Completed &amp; Past Requests</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Hospital / Patient</th>
+                  <th>Group</th>
+                  <th>Status</th>
+                  <th>Issued Bags</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./requests.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodSync — Dashboard</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Blood Bank Overview</h1>
+        <p class="page-subtitle">Live summary of usable blood units, pending hospital requests, donor readiness, and expiring stock.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="../inventory/inventory.html" class="btn">Inspect Inventory</a>
+        <a href="../requests/requests.html" class="btn btn-primary">Manage Requests</a>
+      </div>
+    </div>
+
+    <div id="expiredNotice" class="alert alert-amber" style="display:none;"></div>
+
+    <section class="grid-4" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="stat-label">Total Usable Units</div>
+        <div id="statTotalUnits" class="stat-value">—</div>
+        <div class="stat-note">Non-expired bags in storage</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Pending Requests</div>
+        <div id="statPendingRequests" class="stat-value" style="color:var(--red);">—</div>
+        <div class="stat-note">Awaiting cross-match &amp; issue</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Eligible Donors</div>
+        <div id="statEligibleDonors" class="stat-value" style="color:var(--green);">—</div>
+        <div class="stat-note">Cleared 90-day cooldown</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Expiring Soon (&le; 7 days)</div>
+        <div id="statExpiringSoon" class="stat-value" style="color:var(--amber);">—</div>
+        <div class="stat-note">Prioritize via FIFO dispatch</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2 class="card-title">
+          <span>Blood Group Stock Overview</span>
+          <span class="badge badge-slate">Usable Bags</span>
+        </h2>
+        <div id="stockBarChart" class="bar-chart" aria-label="Blood Group Stock Bar Chart"></div>
+        <div style="margin-top:12px; font-size:0.8rem; color:var(--text-muted); display:flex; gap:14px; flex-wrap:wrap;">
+          <span><strong style="color:var(--green);">Green:</strong> &ge; 3 units</span>
+          <span><strong style="color:var(--amber);">Amber:</strong> Low stock (&le; 2 units)</span>
+          <span><strong style="color:var(--red);">Red:</strong> Critical (0–1 unit)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span>Recent Activity Log</span>
+          <span class="badge badge-slate">Latest 8 Events</span>
+        </h2>
+        <div id="recentActivityList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>

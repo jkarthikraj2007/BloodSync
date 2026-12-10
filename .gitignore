@@ -1,0 +1,6 @@
+node_modules/
+bloodsync.db
+bloodsync.db-wal
+bloodsync.db-shm
+.vercel
+.DS_Store
