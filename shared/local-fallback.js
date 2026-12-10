@@ -6,6 +6,7 @@ import {
   daysBetween,
   isPositiveInt,
   isValidBloodGroup,
+  localDateTimeString,
   todayISO,
   validateSignupPayload,
 } from './validators.js';
@@ -89,7 +90,7 @@ function addLog(state, actor, action, details) {
     actor_role: actor.role || 'staff',
     action,
     details,
-    created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    created_at: localDateTimeString(),
   });
 }
 

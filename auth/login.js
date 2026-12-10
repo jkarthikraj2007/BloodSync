@@ -1,5 +1,5 @@
 import { BLOODSYNC_LOGO_SVG, CAMP_ILLUSTRATION_SVG } from '../shared/icons.js';
-import { apiFetch, getHomeRouteForRole, renderFooterOnly, escapeHtml } from '../shared/layout.js';
+import { apiFetch, getHomeRouteForRole, renderFooterOnly, startLiveClock, escapeHtml } from '../shared/layout.js';
 
 document.getElementById('brandHeader').innerHTML = `
   ${BLOODSYNC_LOGO_SVG}
@@ -7,6 +7,7 @@ document.getElementById('brandHeader').innerHTML = `
 `;
 document.getElementById('loginIllustration').innerHTML = CAMP_ILLUSTRATION_SVG;
 renderFooterOnly();
+startLiveClock('liveClock');
 
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');

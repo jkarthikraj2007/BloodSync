@@ -103,6 +103,7 @@ export function initLayout(activeKey) {
         ${navLinksHtml}
       </nav>
       <div class="user-area">
+        <span id="liveClock" class="clock-pill" title="Synced with System Date &amp; Time"></span>
         <span><strong>${escapeHtml(user.name)}</strong></span>
         <span class="role-pill">${escapeHtml(roleLabel)}</span>
         <button type="button" id="logoutBtn" class="btn btn-sm">Switch / Logout</button>
@@ -110,6 +111,7 @@ export function initLayout(activeKey) {
     </div>
   `;
   document.body.prepend(header);
+  startLiveClock('liveClock');
 
   document.getElementById('logoutBtn').addEventListener('click', logoutUser);
 
@@ -124,6 +126,19 @@ export function initLayout(activeKey) {
   document.body.appendChild(toast);
 
   return user;
+}
+
+export function startLiveClock(elementId = 'liveClock') {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const update = () => {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
+    const timeStr = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    el.textContent = `${dateStr} • ${timeStr}`;
+  };
+  update();
+  setInterval(update, 1000);
 }
 
 export function renderFooterOnly() {
