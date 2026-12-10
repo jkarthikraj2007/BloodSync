@@ -3,81 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BloodSync — Login</title>
+  <title>BloodSync — Login & Sign Up</title>
   <link rel="stylesheet" href="../shared/styles.css" />
   <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(220, 38, 38, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.07) 0%, transparent 45%),
+        radial-gradient(#cbd5e1 0.8px, transparent 0.8px),
+        var(--bg);
+      background-size: auto, auto, 22px 22px, auto;
+    }
+
     .login-shell {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 14px;
+      padding: 26px 14px;
     }
+
     .login-box {
-      max-width: 740px;
+      max-width: 860px;
       width: 100%;
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 16px;
-      align-items: stretch;
+      grid-template-columns: 340px 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px -20px rgba(15, 23, 42, 0.22), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
     }
-    @media (max-width: 700px) {
-      .login-box { grid-template-columns: 1fr; }
+
+    @media (max-width: 760px) {
+      .login-box { grid-template-columns: 1fr; max-width: 480px; }
     }
-    .auth-header {
+
+    /* Left Clinical Hero Panel */
+    .hero-panel {
+      position: relative;
+      padding: 24px 22px;
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 54%, #7f1d1d 100%);
+      color: #f8fafc;
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 16px;
+      overflow: hidden;
     }
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.34) 0%, transparent 70%);
+      top: -70px;
+      right: -70px;
+      pointer-events: none;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 113, 113, 0.16) 0%, transparent 70%);
+      bottom: -55px;
+      left: -55px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 600;
+      color: #fecaca;
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse-ring 2s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .illustration-frame {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .illustration-frame .clinical-illustration {
+      max-width: 240px;
+      border-radius: 6px;
+    }
+
+    .blood-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 4px;
+      width: 100%;
+    }
+
+    .blood-chip {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(254, 202, 202, 0.28);
+      color: #fee2e2;
+    }
+
+    .hero-features {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .feature-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(220, 38, 38, 0.25);
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      color: #fecaca;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
-    .mode-tab {
-      padding: 4px 10px;
-      border: 1px solid var(--border);
+
+    .hero-footer-note {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 10px;
+      line-height: 1.45;
+    }
+
+    /* Right Auth Panel */
+    .auth-panel {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--surface);
+    }
+
+    @media (max-width: 520px) {
+      .auth-panel { padding: 18px 16px; }
+    }
+
+    .auth-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .auth-header h1 {
+      margin: 0 0 2px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mode-tabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
       background: var(--slate-soft);
-      border-radius: 3px;
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-tab {
+      padding: 5px 13px;
+      border: none;
+      background: transparent;
+      border-radius: 5px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       color: var(--text-muted);
+      transition: all 0.16s ease;
     }
+
     .mode-tab.active {
-      background: var(--red-soft);
-      border-color: #fca5a5;
+      background: var(--surface);
       color: var(--red);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
     }
+
     .role-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
+
     .role-tab {
-      padding: 5px 4px;
-      border: 1px solid var(--border);
-      background: var(--slate-soft);
-      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 6px;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       color: var(--text-muted);
+      transition: all 0.15s ease;
     }
+
+    .role-tab:hover {
+      border-color: var(--border);
+      background: var(--slate-soft);
+      color: var(--text);
+    }
+
     .role-tab.active {
       background: var(--red-soft);
       border-color: #fca5a5;
-      color: var(--red);
+      color: var(--red-dark);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.08);
     }
+
+    .role-tab-sub {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 9px;
+      color: #64748b;
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .input-wrap input {
+      padding-left: 30px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+      border-radius: 6px;
+      border-color: var(--border);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrap input.has-toggle {
+      padding-right: 34px;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      color: #64748b;
+      display: inline-flex;
+      border-radius: 4px;
+    }
+
+    .pw-toggle:hover {
+      color: var(--text);
+      background: var(--slate-soft);
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+      box-shadow: 0 4px 10px -3px rgba(220, 38, 38, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .auth-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -3px rgba(220, 38, 38, 0.5);
+    }
+
+    .auth-form-anim {
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .demo-box {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-light);
     }
+
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .demo-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+
+    .demo-btn:hover {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+    }
+
+    .demo-role-tag {
+      display: inline-block;
+      min-width: 64px;
+      text-align: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      margin-right: 6px;
+    }
+
     .link-btn {
       background: none;
       border: none;
@@ -87,20 +431,6 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
-    }
-    .demo-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .demo-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-      width: 100%;
-      font-weight: 500;
     }
   </style>
 </head>
@@ -114,24 +444,63 @@
 
   <main class="login-shell">
     <div class="login-box">
-      <section class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
-        <div>
-          <h2 style="margin:0 0 6px; font-size:14px;">About BloodSync</h2>
-          <p class="page-subtitle" style="margin-bottom:10px;">
-            Manage blood bag stock (FIFO), hospital blood requests, donor 90-day cooldowns, and donation camps.
+      <aside class="hero-panel">
+        <div class="hero-top">
+          <div class="live-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Real-Time Blood Bank Network</span>
+          </div>
+          <h2 class="hero-title">Every Drop Synced.<br/>Every Second Counts.</h2>
+          <p class="hero-desc">
+            Coordinate cold-storage blood inventory, urgent hospital requests, donor eligibility, and donation camps in one portal.
           </p>
-          <div id="loginIllustration"></div>
-        </div>
-        <div style="font-size:11.5px; color:var(--text-muted); border-top:1px solid var(--border-light); padding-top:8px;">
-          <strong>Demo Roles:</strong> Staff/Admin (full control), Hospital (submit requests), Donor (camps &amp; pass).
-        </div>
-      </section>
 
-      <section class="card">
+          <div class="illustration-frame">
+            <div id="loginIllustration"></div>
+            <div class="blood-strip" aria-hidden="true">
+              <span class="blood-chip">O-</span>
+              <span class="blood-chip">O+</span>
+              <span class="blood-chip">A+</span>
+              <span class="blood-chip">A-</span>
+              <span class="blood-chip">B+</span>
+              <span class="blood-chip">B-</span>
+              <span class="blood-chip">AB+</span>
+              <span class="blood-chip">AB-</span>
+            </div>
+          </div>
+
+          <div class="hero-features">
+            <div class="hero-feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l3 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l3-4V3z"/><path d="M6 14h12"/></svg>
+              </span>
+              <span>FIFO blood bag tracking &amp; 7-day expiry alerts</span>
+            </div>
+            <div class="hero-feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z"/><path d="M9.5 14.5l1.8 1.8 3.5-3.5"/></svg>
+              </span>
+              <span>Automated ABO/Rh compatibility dispatch</span>
+            </div>
+            <div class="hero-feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span>90-day donor cooldown &amp; printable donor pass</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-footer-note">
+          <strong>3 Role Portals:</strong> Staff/Admin (full control), Hospital (submit requests), Donor (camps &amp; pass).
+        </div>
+      </aside>
+
+      <section class="auth-panel">
         <div class="auth-header">
           <div>
-            <h1 id="authTitle" style="margin:0 0 2px; font-size:16px;">Sign In</h1>
-            <p id="authSubtitle" class="page-subtitle">Choose a role tab or click a demo account below.</p>
+            <h1 id="authTitle">Sign In</h1>
+            <p id="authSubtitle" class="page-subtitle">Choose a role tab or click a quick demo account.</p>
           </div>
           <div class="mode-tabs" role="tablist" aria-label="Authentication Mode">
             <button type="button" class="mode-tab active" data-mode="login">Login</button>
@@ -139,61 +508,120 @@
           </div>
         </div>
 
-        <div class="role-tabs" role="tablist">
-          <button type="button" class="role-tab active" data-role="staff">Staff / Admin</button>
-          <button type="button" class="role-tab" data-role="hospital">Hospital</button>
-          <button type="button" class="role-tab" data-role="donor">Donor</button>
+        <div class="role-tabs" role="tablist" aria-label="Account Role">
+          <button type="button" class="role-tab active" data-role="staff">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>
+            <span>Staff / Admin</span>
+            <span class="role-tab-sub">Bank Ops</span>
+          </button>
+          <button type="button" class="role-tab" data-role="hospital">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 10v4"/><path d="M10 12h4"/></svg>
+            <span>Hospital</span>
+            <span class="role-tab-sub">Requests</span>
+          </button>
+          <button type="button" class="role-tab" data-role="donor">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Donor</span>
+            <span class="role-tab-sub">Camps &amp; Pass</span>
+          </button>
         </div>
 
         <div id="loginError" class="alert alert-red" style="display:none;"></div>
 
-        <form id="loginForm">
+        <form id="loginForm" class="auth-form-anim">
           <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" required placeholder="staff@bloodsync.org" />
+            <label for="email">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <input type="email" id="email" required placeholder="staff@bloodsync.org" />
+            </div>
           </div>
           <div class="form-group">
             <label for="password">Password</label>
-            <input type="password" id="password" required placeholder="Password" />
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </span>
+              <input type="password" id="password" class="has-toggle" required placeholder="Password" />
+              <button type="button" class="pw-toggle" data-target="password" aria-label="Toggle password visibility"></button>
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+          <button type="submit" class="btn btn-primary auth-submit">
+            <span>Sign In to BloodSync</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
         </form>
 
-        <form id="signupForm" style="display:none;">
+        <form id="signupForm" class="auth-form-anim" style="display:none;">
           <div class="form-row">
             <div class="form-group">
               <label for="signupName">Full Name</label>
-              <input type="text" id="signupName" required minlength="2" placeholder="Dr. Kavya Sharma" />
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="text" id="signupName" required minlength="2" placeholder="Dr. Kavya Sharma" />
+              </div>
             </div>
             <div class="form-group">
               <label id="signupOrgLabel" for="signupOrg">Blood Bank / Branch</label>
-              <input type="text" id="signupOrg" required placeholder="BloodSync Central Bank" />
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+                </span>
+                <input type="text" id="signupOrg" required placeholder="BloodSync Central Bank" />
+              </div>
             </div>
           </div>
           <div class="form-group">
-            <label for="signupEmail">Email</label>
-            <input type="email" id="signupEmail" required placeholder="name@example.com" />
+            <label for="signupEmail">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <input type="email" id="signupEmail" required placeholder="name@example.com" />
+            </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="signupPassword">Password</label>
-              <input type="password" id="signupPassword" required minlength="6" placeholder="Min 6 characters" />
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                </span>
+                <input type="password" id="signupPassword" class="has-toggle" required minlength="6" placeholder="Min 6 chars" />
+                <button type="button" class="pw-toggle" data-target="signupPassword" aria-label="Toggle password visibility"></button>
+              </div>
             </div>
             <div class="form-group">
               <label for="signupConfirm">Confirm Password</label>
-              <input type="password" id="signupConfirm" required minlength="6" placeholder="Re-enter password" />
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <input type="password" id="signupConfirm" class="has-toggle" required minlength="6" placeholder="Re-enter" />
+                <button type="button" class="pw-toggle" data-target="signupConfirm" aria-label="Toggle confirm password visibility"></button>
+              </div>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+          <button type="submit" class="btn btn-primary auth-submit">
+            <span>Create BloodSync Account</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
         </form>
 
         <div id="demoBox" class="demo-box">
-          <div style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Quick Test Accounts</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Quick Demo Sign-In</span>
+            <span style="font-size:11px; color:var(--text-muted);">1-click access</span>
+          </div>
           <div id="demoButtons" class="demo-list"></div>
         </div>
 
-        <div id="signupSwitchHint" class="demo-box" style="display:none; font-size:11.5px; color:var(--text-muted); text-align:center;">
-          Already have an account? <button type="button" id="switchToLoginBtn" class="link-btn">Sign In</button>
+        <div id="signupSwitchHint" class="demo-box" style="display:none; font-size:12px; color:var(--text-muted); text-align:center;">
+          Already registered on BloodSync? <button type="button" id="switchToLoginBtn" class="link-btn">Sign In instead</button>
         </div>
       </section>
     </div>
