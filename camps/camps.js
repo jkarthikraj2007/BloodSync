@@ -15,6 +15,9 @@ for (const g of BLOOD_GROUPS) {
 const openNewCampBtn = document.getElementById('openNewCampBtn');
 if (user && user.role !== 'staff') {
   openNewCampBtn.style.display = 'none';
+  document.getElementById('campBannerHeading').textContent = 'Donate at a Blood Drive Near You';
+  document.getElementById('campBannerText').textContent =
+    'Choose any upcoming or active camp below to register your donation slot. Carry your Donor Pass on camp day.';
 }
 
 document.querySelectorAll('.close-modal').forEach((btn) => {

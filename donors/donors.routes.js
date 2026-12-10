@@ -9,6 +9,37 @@ import {
 
 export const donorsRouter = Router();
 
+/**
+ * GET /api/donors/me
+ * Returns the logged-in donor's profile, 90-day eligibility, upcoming camps, and sign-ups.
+ */
+donorsRouter.get('/me', (req, res) => {
+  const email = String(req.query.email || '').trim().toLowerCase();
+  const name = String(req.query.name || '').trim();
+
+  let donor = db.prepare('SELECT * FROM donors WHERE lower(email) = ?').get(email);
+  if (!donor && name) {
+    donor = db.prepare('SELECT * FROM donors WHERE lower(full_name) = ?').get(name.toLowerCase());
+  }
+
+  const enrichedDonor = donor
+    ? { ...donor, eligibility: calculateDonorEligibility(donor.last_donation_date) }
+    : null;
+
+  const camps = db.prepare('SELECT * FROM donation_camps ORDER BY camp_date ASC').all();
+  const myRegistrations = db
+    .prepare(
+      `SELECT r.*, c.title AS camp_title, c.camp_date, c.location
+       FROM camp_registrations r
+       JOIN donation_camps c ON r.camp_id = c.id
+       WHERE r.donor_id = ? OR lower(r.donor_name) = ?
+       ORDER BY r.id DESC`
+    )
+    .all(donor ? donor.id : -1, (donor ? donor.full_name : name).toLowerCase());
+
+  res.json({ donor: enrichedDonor, camps, myRegistrations });
+});
+
 function getActor(req) {
   return {
     name: req.headers['x-user-name'] || 'Staff Member',

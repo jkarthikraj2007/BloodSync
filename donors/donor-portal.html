@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodSync — Donor Portal</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .pass-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container no-print">
+    <div class="page-header">
+      <div>
+        <h1 id="donorWelcomeHeading">Donor Portal</h1>
+        <p class="page-subtitle">Check your 90-day donation eligibility, sign up to donate blood, and print your Donor Pass.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="openMyPassBtn" class="btn">Print My Donor Pass</button>
+        <a href="../camps/camps.html" class="btn btn-primary">Browse All Camps</a>
+      </div>
+    </div>
+
+    <div id="eligibilityBanner" class="alert alert-green" style="display:none;"></div>
+
+    <div class="grid-split">
+      <section>
+        <div class="card" style="margin-bottom:14px;">
+          <h2 class="card-title">
+            <span>My Donor Profile</span>
+            <span id="myBloodGroupBadge" class="badge badge-red">—</span>
+          </h2>
+          <div id="myProfileDetails" style="font-size:12.5px; line-height:1.6;">Loading profile...</div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Book a Blood Donation</h2>
+          <form id="donateBookingForm">
+            <div class="form-group">
+              <label for="bookingCampSelect">Select Donation Camp</label>
+              <select id="bookingCampSelect" required></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingBloodGroup">Blood Group</label>
+                <select id="bookingBloodGroup" required></select>
+              </div>
+              <div class="form-group">
+                <label for="bookingPhone">Contact Phone</label>
+                <input type="text" id="bookingPhone" required placeholder="98XXXXXXXX" />
+              </div>
+            </div>
+            <button type="submit" id="bookDonateBtn" class="btn btn-primary" style="width:100%;">Confirm Donation Sign-Up</button>
+          </form>
+        </div>
+      </section>
+
+      <section>
+        <div class="card" style="margin-bottom:14px;">
+          <h2 class="card-title">
+            <span>My Donation Sign-Ups</span>
+            <span id="myRegCountBadge" class="badge badge-slate">0</span>
+          </h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Camp Name</th>
+                  <th>Date &amp; Location</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="myRegistrationsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <span>Upcoming Donation Drives</span>
+            <a href="../camps/camps.html" class="btn btn-sm">View All</a>
+          </h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Drive</th>
+                  <th>Date</th>
+                  <th>Location</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="upcomingCampsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="myPassModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="myPassTitle">
+    <div class="modal-box">
+      <div class="modal-header no-print">
+        <h3 id="myPassTitle">My BloodSync Donor Pass</h3>
+        <button type="button" id="closeMyPassBtn" class="btn btn-sm">Close</button>
+      </div>
+      <div id="myPassContent" class="pass-card"></div>
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" id="printMyPassBtn" class="btn btn-primary">Print Donor Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./donor-portal.js"></script>
+</body>
+</html>

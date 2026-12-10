@@ -44,6 +44,7 @@ const pageRedirects = {
   '/inventory': '/inventory/inventory.html',
   '/requests': '/requests/requests.html',
   '/donors': '/donors/donors.html',
+  '/donor-portal': '/donors/donor-portal.html',
   '/camps': '/camps/camps.html',
   '/compatibility': '/requests/compatibility-check.html',
 };

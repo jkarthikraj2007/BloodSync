@@ -2,7 +2,12 @@ import { initLayout, apiFetch, escapeHtml, showToast } from '../shared/layout.js
 import { BLOOD_GROUPS } from '../shared/validators.js';
 import { getCompatibleDonorGroups, explainCompatibility } from './compatibility.js';
 
-initLayout('compatibility');
+const user = initLayout('compatibility');
+
+if (user && user.role === 'donor') {
+  const link = document.getElementById('goToRequestsLink');
+  if (link) link.style.display = 'none';
+}
 
 let selectedPatientGroup = 'A+';
 let inventoryMap = {};

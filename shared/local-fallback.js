@@ -258,6 +258,21 @@ export function handleLocalApi(url, options = {}) {
     return { ok: true };
   }
 
+  if (path === '/api/donors/me' && method === 'GET') {
+    const email = (parsed.searchParams.get('email') || '').trim().toLowerCase();
+    const name = (parsed.searchParams.get('name') || '').trim().toLowerCase();
+    const donor = state.donors.find((d) => d.email.toLowerCase() === email) || state.donors.find((d) => d.full_name.toLowerCase() === name) || null;
+    const enrichedDonor = donor ? { ...donor, eligibility: calculateDonorEligibility(donor.last_donation_date) } : null;
+    const camps = [...state.camps].sort((a, b) => a.camp_date.localeCompare(b.camp_date));
+    const myRegistrations = state.campRegs
+      .filter((r) => (donor && r.donor_id === donor.id) || r.donor_name.toLowerCase() === (donor ? donor.full_name.toLowerCase() : name))
+      .map((r) => {
+        const camp = state.camps.find((c) => c.id === r.camp_id);
+        return { ...r, camp_title: camp?.title || 'Blood Camp', camp_date: camp?.camp_date || '', location: camp?.location || '' };
+      });
+    return { donor: enrichedDonor, camps, myRegistrations };
+  }
+
   if (path === '/api/donors' && method === 'GET') {
     const q = (parsed.searchParams.get('search') || '').trim().toLowerCase();
     const bg = parsed.searchParams.get('bloodGroup') || 'ALL';
@@ -300,7 +315,7 @@ export function handleLocalApi(url, options = {}) {
   if (path.startsWith('/api/camps/') && path.endsWith('/register') && method === 'POST') {
     const campId = Number(path.split('/')[3]);
     const nextId = state.campRegs.reduce((m, r) => Math.max(m, r.id), 0) + 1;
-    state.campRegs.unshift({ id: nextId, camp_id: campId, donor_name: body.donorName, blood_group: body.bloodGroup, phone: body.phone, status: 'Registered' });
+    state.campRegs.unshift({ id: nextId, camp_id: campId, donor_id: body.donorId || null, donor_name: body.donorName, blood_group: body.bloodGroup, phone: body.phone, status: 'Registered' });
     addLog(state, actor, 'Camp Sign-Up', `${body.donorName} registered for camp #${campId}`);
     saveState(state);
     return { id: nextId };

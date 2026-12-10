@@ -4,15 +4,43 @@ import { handleLocalApi } from './local-fallback.js';
 export const FOOTER_TEXT =
   'Built by: J Karthik Raj (R25EJ045), Ishant Preshit Lanjewar (R25EJ044), M Sampriyan (R25EJ060), Chitrashree N (R25EJ026) — Project for WAD SEE 2026, REVA University, Bangalore';
 
-// Relative paths work both on localhost:3000 and on GitHub Pages / Vercel subpaths
-const NAV_ITEMS = [
-  { key: 'dashboard', label: 'Dashboard', href: '../dashboard/dashboard.html', icon: NAV_ICONS.dashboard },
-  { key: 'inventory', label: 'Blood Inventory', href: '../inventory/inventory.html', icon: NAV_ICONS.inventory },
-  { key: 'requests', label: 'Hospital Requests', href: '../requests/requests.html', icon: NAV_ICONS.requests },
-  { key: 'donors', label: 'Donors', href: '../donors/donors.html', icon: NAV_ICONS.donors },
-  { key: 'camps', label: 'Donation Camps', href: '../camps/camps.html', icon: NAV_ICONS.camps },
-  { key: 'compatibility', label: 'Compatibility Check', href: '../requests/compatibility-check.html', icon: NAV_ICONS.compatibility },
-];
+// Role-specific navigation menus so Admin gets full control and Users/Donors only see donation features
+const NAV_BY_ROLE = {
+  staff: [
+    { key: 'dashboard', label: 'Dashboard', href: '../dashboard/dashboard.html', icon: NAV_ICONS.dashboard },
+    { key: 'inventory', label: 'Blood Inventory', href: '../inventory/inventory.html', icon: NAV_ICONS.inventory },
+    { key: 'requests', label: 'Hospital Requests', href: '../requests/requests.html', icon: NAV_ICONS.requests },
+    { key: 'donors', label: 'Donors', href: '../donors/donors.html', icon: NAV_ICONS.donors },
+    { key: 'camps', label: 'Donation Camps', href: '../camps/camps.html', icon: NAV_ICONS.camps },
+    { key: 'compatibility', label: 'Compatibility Check', href: '../requests/compatibility-check.html', icon: NAV_ICONS.compatibility },
+  ],
+  hospital: [
+    { key: 'requests', label: 'Hospital Requests', href: '../requests/requests.html', icon: NAV_ICONS.requests },
+    { key: 'inventory', label: 'Blood Availability', href: '../inventory/inventory.html', icon: NAV_ICONS.inventory },
+    { key: 'compatibility', label: 'Compatibility Check', href: '../requests/compatibility-check.html', icon: NAV_ICONS.compatibility },
+  ],
+  donor: [
+    { key: 'donor-portal', label: 'Donate & My Pass', href: '../donors/donor-portal.html', icon: NAV_ICONS.donors },
+    { key: 'camps', label: 'Donation Camps', href: '../camps/camps.html', icon: NAV_ICONS.camps },
+    { key: 'compatibility', label: 'Compatibility Check', href: '../requests/compatibility-check.html', icon: NAV_ICONS.compatibility },
+  ],
+};
+
+const ALLOWED_ROLES = {
+  dashboard: ['staff'],
+  inventory: ['staff', 'hospital'],
+  requests: ['staff', 'hospital'],
+  donors: ['staff'],
+  'donor-portal': ['donor'],
+  camps: ['staff', 'donor'],
+  compatibility: ['staff', 'hospital', 'donor'],
+};
+
+export function getHomeRouteForRole(role) {
+  if (role === 'donor') return '../donors/donor-portal.html';
+  if (role === 'hospital') return '../requests/requests.html';
+  return '../dashboard/dashboard.html';
+}
 
 export function getCurrentUser() {
   try {
@@ -38,25 +66,36 @@ export function logoutUser() {
 }
 
 /**
- * Injects the standard BloodSync top navbar, toast container, and persistent student footer.
+ * Injects the role-filtered top navbar, enforces page access by role, and renders the footer.
  */
 export function initLayout(activeKey) {
   const user = requireAuth();
   if (!user) return null;
 
-  const navLinksHtml = NAV_ITEMS.map(
-    (item) => `
+  const allowed = ALLOWED_ROLES[activeKey];
+  if (allowed && !allowed.includes(user.role)) {
+    window.location.replace(getHomeRouteForRole(user.role));
+    return null;
+  }
+
+  const navItems = NAV_BY_ROLE[user.role] || NAV_BY_ROLE.donor;
+  const navLinksHtml = navItems
+    .map(
+      (item) => `
       <a href="${item.href}" class="nav-link ${item.key === activeKey ? 'active' : ''}">
         ${item.icon}
         <span>${item.label}</span>
       </a>`
-  ).join('');
+    )
+    .join('');
+
+  const roleLabel = user.role === 'staff' ? 'ADMIN / STAFF' : user.role.toUpperCase();
 
   const header = document.createElement('header');
   header.className = 'navbar';
   header.innerHTML = `
     <div class="navbar-inner">
-      <a href="../dashboard/dashboard.html" class="brand">
+      <a href="${getHomeRouteForRole(user.role)}" class="brand">
         ${BLOODSYNC_LOGO_SVG}
         <span>Blood<span class="sync">Sync</span></span>
       </a>
@@ -65,7 +104,7 @@ export function initLayout(activeKey) {
       </nav>
       <div class="user-area">
         <span><strong>${escapeHtml(user.name)}</strong></span>
-        <span class="role-pill">${escapeHtml(user.role)}</span>
+        <span class="role-pill">${escapeHtml(roleLabel)}</span>
         <button type="button" id="logoutBtn" class="btn btn-sm">Switch / Logout</button>
       </div>
     </div>

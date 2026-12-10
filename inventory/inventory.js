@@ -16,8 +16,7 @@ for (const g of BLOOD_GROUPS) {
 }
 
 if (user && user.role !== 'staff') {
-  openAddBagBtn.disabled = true;
-  openAddBagBtn.title = 'Only Blood Bank Staff can add bags';
+  openAddBagBtn.style.display = 'none';
 }
 
 function setDefaultBagDates() {

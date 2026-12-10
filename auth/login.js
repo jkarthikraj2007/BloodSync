@@ -1,5 +1,5 @@
 import { BLOODSYNC_LOGO_SVG, CAMP_ILLUSTRATION_SVG } from '../shared/icons.js';
-import { apiFetch, renderFooterOnly, escapeHtml } from '../shared/layout.js';
+import { apiFetch, getHomeRouteForRole, renderFooterOnly, escapeHtml } from '../shared/layout.js';
 
 document.getElementById('brandHeader').innerHTML = `
   ${BLOODSYNC_LOGO_SVG}
@@ -121,7 +121,7 @@ async function submitLogin(email, password) {
       body: JSON.stringify({ email, password }),
     });
     localStorage.setItem('bloodsync_user', JSON.stringify(data.user));
-    window.location.href = '../dashboard/dashboard.html';
+    window.location.href = getHomeRouteForRole(data.user.role);
   } catch (err) {
     showError(err.message || 'Login failed.');
   }
@@ -153,7 +153,7 @@ signupForm.addEventListener('submit', async (e) => {
       }),
     });
     localStorage.setItem('bloodsync_user', JSON.stringify(data.user));
-    window.location.href = '../dashboard/dashboard.html';
+    window.location.href = getHomeRouteForRole(data.user.role);
   } catch (err) {
     showError(err.message || 'Sign up failed.');
   }
