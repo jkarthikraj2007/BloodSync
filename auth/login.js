@@ -159,17 +159,15 @@ signupForm.addEventListener('submit', async (e) => {
   }
 });
 
-const EYE_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`;
-const EYE_OFF_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></svg>`;
-
-document.querySelectorAll('.pw-toggle').forEach((btn) => {
-  const input = document.getElementById(btn.dataset.target);
-  if (!input) return;
-  btn.innerHTML = EYE_ICON_SVG;
-  btn.addEventListener('click', () => {
-    const showing = input.type === 'text';
-    input.type = showing ? 'password' : 'text';
-    btn.innerHTML = showing ? EYE_ICON_SVG : EYE_OFF_ICON_SVG;
+document.querySelectorAll('.pw-checkbox').forEach((checkbox) => {
+  const targets = (checkbox.dataset.targets || '')
+    .split(',')
+    .map((id) => document.getElementById(id.trim()))
+    .filter(Boolean);
+  checkbox.addEventListener('change', () => {
+    targets.forEach((input) => {
+      input.type = checkbox.checked ? 'text' : 'password';
+    });
   });
 });
 
@@ -183,8 +181,8 @@ async function loadDemoAccounts() {
       .map(
         (acc) => `
       <button type="button" class="btn btn-sm demo-btn" data-email="${escapeHtml(acc.email)}" data-pass="${escapeHtml(acc.password)}">
-        <span><span class="demo-role-tag">${escapeHtml(acc.role.toUpperCase())}</span>${escapeHtml(acc.name)}</span>
-        <span style="color:var(--text-muted); font-weight:400; font-size:11px;">${escapeHtml(acc.email)}</span>
+        <span><span class="badge badge-slate" style="margin-right:6px;">${escapeHtml(acc.role.toUpperCase())}</span>${escapeHtml(acc.name)}</span>
+        <span style="color:var(--text-muted); font-weight:400;">${escapeHtml(acc.email)}</span>
       </button>`
       )
       .join('');
